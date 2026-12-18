@@ -294,8 +294,6 @@ h2 {
   <div class="progress-fill" id="progressFill"></div>
 </div>
 
-<!-- PAGE 1 -->
-
 <section class="page active" data-page="1">
 <div class="paper">
 <div class="content">
@@ -304,7 +302,6 @@ h2 {
 <div class="eyebrow">A LETTER FROM YOUR SON</div>
 
 <h1>హలో మమ్మీ, డాడీ ❤️</h1>
-
 <div class="divider"></div>
 
 <h2>
@@ -331,12 +328,9 @@ h2 {
 </div>
 
 <div class="footer">WITH LOVE AND RESPECT</div>
-
 </div>
 </div>
 </section>
-
-<!-- PAGE 2 -->
 
 <section class="page" data-page="2">
 <div class="paper">
@@ -346,7 +340,6 @@ h2 {
 <div class="eyebrow">PLEASE READ WITH LOVE</div>
 
 <h1>మమ్మీ, డాడీ...</h1>
-
 <div class="divider"></div>
 
 <h2>కొంచెం టెన్షన్ పడకుండా చూడండి...</h2>
@@ -359,26 +352,21 @@ h2 {
 </p>
 
 <div class="heart">🌷</div>
-
 <h2>దయచేసి నన్ను అర్థం చేసుకోండి.</h2>
 
 <div class="buttons">
 <button class="btn" data-next="3">
 అసలు విషయం చదవండి ❤️ →
 </button>
-
 <button class="btn secondary" data-next="1">
 ← Previous
 </button>
 </div>
 
 <div class="footer">YOUR BLESSINGS MEAN EVERYTHING</div>
-
 </div>
 </div>
 </section>
-
-<!-- PAGE 3 -->
 
 <section class="page" data-page="3">
 <div class="paper">
@@ -388,7 +376,6 @@ h2 {
 <div class="eyebrow">MY HEART · MY FAMILY · MY FUTURE</div>
 
 <h1>నా మనసులో మాట ❤️</h1>
-
 <div class="divider"></div>
 
 <div class="letter" id="letter"></div>
@@ -405,7 +392,6 @@ h2 {
 <div class="gallery" id="gallery"></div>
 
 <div class="divider"></div>
-
 <div class="heart">🙏</div>
 
 <h2>మమ్మీ, డాడీ... ❤️</h2>
@@ -427,7 +413,6 @@ h2 {
 <button class="btn secondary" data-next="2">
 ← Previous
 </button>
-
 <button class="btn" data-next="1">
 ❤️ Read Again
 </button>
@@ -436,12 +421,9 @@ h2 {
 <div class="footer">
 MADE WITH LOVE · FOR MUMMY & DADDY
 </div>
-
 </div>
 </div>
 </section>
-
-<!-- PHOTO VIEWER -->
 
 <div class="modal" id="photoModal">
 <button class="modal-close" id="modalClose">×</button>
@@ -449,10 +431,9 @@ MADE WITH LOVE · FOR MUMMY & DADDY
 </div>
 
 <script>
+"use strict";
 
-// ======================================
-// COMPLETE LOVE LETTER
-// ======================================
+// LOVE LETTER
 
 const loveLetter = `మమ్మీ,
 
@@ -500,98 +481,92 @@ const loveLetter = `మమ్మీ,
 
 మీ అబ్బాయి ❤️`;
 
-document.getElementById('letter').textContent = loveLetter;
+document.getElementById("letter").textContent = loveLetter;
 
 
-// ======================================
-// GITHUB PHOTOS
-// Upload photos into the photos folder.
-// Names must be 1.jpg to 10.jpg.
-// ======================================
+// PHOTO GALLERY
+// Keep 1.jpg through 10.jpg in the same folder as index.html.
 
+const gallery = document.getElementById("gallery");
 
-const photoPaths = [
-  "./1.jpg",
-  "./2.jpg",
-  "./3.jpg",
-  "./4.jpg",
-  "./5.jpg",
-  "./6.jpg",
-  "./7.jpg",
-  "./8.jpg",
-  "./9.jpg",
-  "./10.jpg"
-];
-
-const gallery = document.getElementById('gallery');
+const photoPaths = Array.from(
+  {length:10},
+  (_,i) => new URL(
+    `${i+1}.jpg`,
+    document.baseURI
+  ).href
+);
 
 photoPaths.forEach((path,index) => {
 
-  const box = document.createElement('div');
-  box.className = 'photo';
+  const box = document.createElement("div");
+  box.className = "photo";
 
-  const placeholder = document.createElement('div');
-  placeholder.className = 'placeholder';
+  const placeholder = document.createElement("div");
+  placeholder.className = "placeholder";
   placeholder.innerHTML =
-    '<span>♡</span><span>MEMORY ' + (index+1) + '</span>';
+    `<span>♡</span><span>LOADING MEMORY ${index+1}</span>`;
 
-  const img = document.createElement('img');
-  img.src = path;
-  img.alt = 'Love memory ' + (index+1);
-  img.loading = 'lazy';
+  const img = document.createElement("img");
+  img.alt = `Love memory ${index+1}`;
+  img.style.display = "none";
 
   img.onload = () => {
-    img.style.display = 'block';
-    placeholder.style.display = 'none';
+    img.style.display = "block";
+    placeholder.style.display = "none";
   };
 
   img.onerror = () => {
-    img.style.display = 'none';
-    placeholder.style.display = 'flex';
+    img.style.display = "none";
+    placeholder.style.display = "flex";
+    placeholder.innerHTML =
+      `<span>♡</span><span>PHOTO ${index+1} NOT FOUND</span>`;
   };
 
-  img.addEventListener('click', () => {
-    document.getElementById('modalImage').src = img.src;
-    document.getElementById('photoModal').classList.add('open');
+  img.addEventListener("click", () => {
+    const modal = document.getElementById("photoModal");
+    document.getElementById("modalImage").src = img.src;
+    modal.classList.add("open");
   });
 
   box.appendChild(placeholder);
   box.appendChild(img);
   gallery.appendChild(box);
+
+  // Eager loading: request every image immediately.
+  img.loading = "eager";
+  img.src = path;
 });
 
 
-// ======================================
-// WORKING PAGE NAVIGATION
-// ======================================
+// PAGE NAVIGATION
 
-const pages = document.querySelectorAll('.page');
+const pages = document.querySelectorAll(".page");
 
 function showPage(number) {
 
   pages.forEach(page => {
     page.classList.toggle(
-      'active',
+      "active",
       page.dataset.page === String(number)
     );
   });
 
-  document.getElementById('pageNumber').textContent =
-    '0' + number + ' / 03';
+  document.getElementById("pageNumber").textContent =
+    `0${number} / 03`;
 
-  document.getElementById('progressFill').style.width =
-    (number * 100 / 3) + '%';
+  document.getElementById("progressFill").style.width =
+    `${number * 100 / 3}%`;
 
   window.scrollTo({
     top:0,
-    behavior:'smooth'
+    behavior:"smooth"
   });
 }
 
-document.addEventListener('click', event => {
+document.addEventListener("click", event => {
 
-  const button = event.target.closest('[data-next]');
-
+  const button = event.target.closest("[data-next]");
   if (!button) return;
 
   const number = Number(button.dataset.next);
@@ -602,25 +577,23 @@ document.addEventListener('click', event => {
 });
 
 
-// ======================================
-// PHOTO ENLARGEMENT
-// ======================================
+// PHOTO VIEWER
 
-const modal = document.getElementById('photoModal');
+const modal = document.getElementById("photoModal");
 
-document.getElementById('modalClose').addEventListener('click', () => {
-  modal.classList.remove('open');
+document.getElementById("modalClose").addEventListener("click", () => {
+  modal.classList.remove("open");
 });
 
-modal.addEventListener('click', event => {
+modal.addEventListener("click", event => {
   if (event.target === modal) {
-    modal.classList.remove('open');
+    modal.classList.remove("open");
   }
 });
 
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
-    modal.classList.remove('open');
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    modal.classList.remove("open");
   }
 });
 
