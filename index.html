@@ -4,38 +4,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#713b4c">
-<title>మమ్మీ డాడీ - నా మనసులో మాట ❤️</title>
+<meta name="theme-color" content="#4b172e">
+
+<title>PRUTHVI SADIYA | Our Love Story ❤️</title>
 
 <style>
-* { box-sizing:border-box; }
-
 :root {
-  --wine:#79394e;
-  --rose:#b66d7d;
-  --gold:#c7a47b;
+  --wine:#581d38;
+  --burgundy:#401328;
+  --rose:#b76e83;
+  --gold:#c6a46a;
+  --cream:#fffaf5;
   --paper:#fffdf9;
-  --bg:#f5eee9;
-  --text:#493b39;
+  --background:#f5eee9;
+  --text:#49343d;
+  --muted:#917680;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
 }
 
 body {
   margin:0;
-  background:var(--bg);
+  background:var(--background);
   color:var(--text);
   font-family:"Noto Sans Telugu","Nirmala UI","Gautami",sans-serif;
 }
 
-button { font:inherit; }
+button {
+  font:inherit;
+}
 
 .topbar {
   position:sticky;
   top:0;
   z-index:10;
-  height:60px;
-  background:#fffaf6;
-  border-bottom:1px solid #eadbd2;
-  padding:0 18px;
+  min-height:62px;
+  background:var(--cream);
+  border-bottom:1px solid #e8d8d0;
+  padding:10px 18px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -44,13 +56,13 @@ button { font:inherit; }
 .brand {
   color:var(--wine);
   font-family:Georgia,serif;
-  font-size:17px;
+  font-size:18px;
   letter-spacing:1px;
 }
 
 .page-number {
-  font-size:12px;
-  color:#a17d75;
+  color:var(--muted);
+  font-size:13px;
 }
 
 .progress {
@@ -61,14 +73,52 @@ button { font:inherit; }
 .progress-fill {
   width:33.33%;
   height:100%;
-  background:var(--rose);
+  background:linear-gradient(90deg,var(--wine),var(--gold));
   transition:width .4s;
 }
 
+/* MUSIC PLAYER */
+
+.music-bar {
+  position:fixed;
+  z-index:20;
+  right:14px;
+  bottom:18px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:9px 14px;
+  border-radius:35px;
+  background:var(--burgundy);
+  color:white;
+  box-shadow:0 5px 22px #40132835;
+}
+
+.music-button {
+  border:0;
+  color:white;
+  background:transparent;
+  cursor:pointer;
+  font-size:19px;
+  min-width:30px;
+  min-height:30px;
+}
+
+.music-label {
+  font-size:12px;
+  letter-spacing:.5px;
+}
+
+.music-bar.playing {
+  background:var(--wine);
+}
+
+/* PAGES */
+
 .page {
   display:none;
-  min-height:calc(100vh - 63px);
-  padding:30px 15px 50px;
+  min-height:calc(100vh - 65px);
+  padding:28px 14px 80px;
 }
 
 .page.active {
@@ -79,18 +129,24 @@ button { font:inherit; }
 }
 
 @keyframes fadeIn {
-  from {opacity:0;transform:translateY(12px)}
-  to {opacity:1;transform:translateY(0)}
+  from {
+    opacity:0;
+    transform:translateY(12px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
 .paper {
   width:100%;
   max-width:780px;
+  padding:38px 28px;
   background:var(--paper);
-  border:1px solid #e8d7ca;
-  border-radius:5px;
-  padding:40px 30px;
-  box-shadow:0 15px 50px #69433315;
+  border:1px solid #e6d5c8;
+  border-radius:7px;
+  box-shadow:0 15px 45px #40132812;
   position:relative;
 }
 
@@ -98,7 +154,7 @@ button { font:inherit; }
   content:"";
   position:absolute;
   inset:8px;
-  border:1px solid #f0e6df;
+  border:1px solid #eee2d8;
   pointer-events:none;
 }
 
@@ -115,7 +171,7 @@ button { font:inherit; }
 }
 
 .eyebrow {
-  color:#ae837b;
+  color:#a47b69;
   font-size:11px;
   letter-spacing:3px;
   margin:14px 0;
@@ -123,13 +179,13 @@ button { font:inherit; }
 
 h1 {
   color:var(--wine);
-  font-size:29px;
+  font-size:28px;
   line-height:1.8;
   margin:12px 0;
 }
 
 h2 {
-  color:#965b6a;
+  color:#805064;
   font-size:21px;
   line-height:1.9;
 }
@@ -138,14 +194,14 @@ h2 {
   font-size:16px;
   line-height:2.2;
   color:#806b63;
-  margin:24px 0;
+  margin:23px 0;
 }
 
 .divider {
-  height:1px;
   width:100px;
+  height:1px;
   background:var(--gold);
-  margin:26px auto;
+  margin:27px auto;
 }
 
 .buttons {
@@ -157,22 +213,25 @@ h2 {
 }
 
 .btn {
-  border:0;
+  border:1px solid var(--wine);
   background:var(--wine);
   color:white;
   padding:13px 25px;
   border-radius:30px;
   font-size:15px;
   cursor:pointer;
-  box-shadow:0 5px 15px #79394e25;
+  box-shadow:0 5px 15px #581d3820;
   touch-action:manipulation;
 }
 
-.btn:active { transform:scale(.97); }
+.btn:active {
+  transform:scale(.97);
+}
 
 .btn.secondary {
-  background:#eee3dc;
-  color:#714b4e;
+  background:#f4ebe7;
+  color:var(--wine);
+  border-color:#e6d4cc;
   box-shadow:none;
 }
 
@@ -185,15 +244,15 @@ h2 {
   color:#493b39;
 }
 
-/* MUMMY AND DADDY PHOTO */
+/* PARENTS PHOTO */
 
 .parents-section {
-  margin:22px 0 28px;
-  padding:20px 14px 24px;
-  border:1px solid #e4cbbd;
-  border-radius:15px;
-  background:linear-gradient(145deg,#fffaf5,#f7eae5);
-  box-shadow:0 8px 25px #79394e12;
+  margin:23px 0 28px;
+  padding:22px 15px 25px;
+  border:1px solid #dfc6b4;
+  border-radius:16px;
+  background:linear-gradient(145deg,#fffaf5,#f4e8e5);
+  box-shadow:0 9px 28px #581d3810;
 }
 
 .parents-title {
@@ -203,22 +262,21 @@ h2 {
 }
 
 .parents-subtitle {
-  color:#9a7770;
+  color:#8e7073;
   font-size:14px;
   line-height:2;
-  margin:10px 0 18px;
+  margin:12px 0 20px;
 }
 
 .parents-photo-frame {
   width:100%;
   max-width:440px;
-  margin:0 auto;
+  margin:auto;
   padding:9px;
   border:2px solid var(--gold);
-  border-radius:12px;
-  background:#fffdf9;
-  box-shadow:0 10px 30px #79394e20;
-  overflow:hidden;
+  border-radius:13px;
+  background:white;
+  box-shadow:0 8px 25px #581d3818;
 }
 
 .parents-photo-frame img {
@@ -226,7 +284,7 @@ h2 {
   width:100%;
   max-height:390px;
   object-fit:contain;
-  border-radius:6px;
+  border-radius:7px;
   cursor:zoom-in;
 }
 
@@ -234,10 +292,10 @@ h2 {
   min-height:200px;
   display:flex;
   flex-direction:column;
-  justify-content:center;
   align-items:center;
-  gap:12px;
-  color:#a47c79;
+  justify-content:center;
+  gap:10px;
+  color:#9c7880;
   font-size:14px;
 }
 
@@ -253,7 +311,7 @@ h2 {
   font-weight:bold;
 }
 
-/* MEMORIES GALLERY */
+/* MEMORY GALLERY */
 
 .gallery {
   display:grid;
@@ -264,18 +322,18 @@ h2 {
 
 .photo {
   aspect-ratio:1;
-  position:relative;
   overflow:hidden;
-  border-radius:10px;
+  position:relative;
   border:1px solid #dfc5b9;
+  border-radius:11px;
   background:#f8efeb;
 }
 
 .photo img {
+  display:none;
   width:100%;
   height:100%;
   object-fit:cover;
-  display:none;
   cursor:zoom-in;
 }
 
@@ -284,33 +342,35 @@ h2 {
   height:100%;
   display:flex;
   flex-direction:column;
-  justify-content:center;
   align-items:center;
+  justify-content:center;
   gap:8px;
   color:#a47c79;
-  font-size:14px;
+  font-size:13px;
 }
 
 .placeholder span:first-child {
   font-size:28px;
 }
 
+/* ENDING */
+
 .signature {
   font-family:Georgia,serif;
-  font-size:22px;
   color:var(--wine);
+  font-size:23px;
   line-height:2;
   margin-top:25px;
 }
 
 .footer {
-  color:#ad8d83;
-  font-size:12px;
+  color:#a1847c;
+  font-size:11px;
   letter-spacing:1px;
   margin-top:30px;
 }
 
-/* FULL SCREEN PHOTO VIEWER */
+/* PHOTO VIEWER */
 
 .modal {
   display:none;
@@ -336,8 +396,8 @@ h2 {
 
 .modal-close {
   position:absolute;
-  right:20px;
-  top:20px;
+  top:18px;
+  right:18px;
   width:42px;
   height:42px;
   border:0;
@@ -349,13 +409,39 @@ h2 {
 }
 
 @media(max-width:500px) {
-  .paper { padding:29px 18px; }
-  h1 { font-size:24px; }
-  h2 { font-size:19px; }
-  .letter { font-size:15px; line-height:2.1; }
-  .btn { padding:12px 19px; }
-  .gallery { gap:9px; }
-  .parents-photo-frame img { max-height:320px; }
+  .paper {
+    padding:28px 17px;
+  }
+
+  h1 {
+    font-size:24px;
+  }
+
+  h2 {
+    font-size:19px;
+  }
+
+  .letter {
+    font-size:15px;
+    line-height:2.1;
+  }
+
+  .btn {
+    padding:12px 19px;
+  }
+
+  .gallery {
+    gap:9px;
+  }
+
+  .parents-photo-frame img {
+    max-height:320px;
+  }
+
+  .music-bar {
+    right:10px;
+    bottom:12px;
+  }
 }
 </style>
 </head>
@@ -373,9 +459,21 @@ h2 {
   <div class="progress-fill" id="progressFill"></div>
 </div>
 
+<!-- BACKGROUND SONG -->
+
+<audio id="backgroundMusic" loop preload="auto">
+  <source src="./tete.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-bar" id="musicBar">
+  <button class="music-button" id="musicButton"
+          aria-label="Play or pause music">▶</button>
+  <span class="music-label" id="musicLabel">PLAY OUR SONG ♡</span>
+</div>
+
 
 <!-- ================================= -->
-<!-- PAGE 1: MUMMY DADDY INTRODUCTION -->
+<!-- PAGE 1 -->
 <!-- ================================= -->
 
 <section class="page active" data-page="1">
@@ -389,7 +487,7 @@ h2 {
 
 <h1>హలో మమ్మీ, డాడీ ❤️</h1>
 
-<!-- PARENTS PHOTO ON FIRST PAGE -->
+<!-- MUMMY DADDY PHOTO -->
 
 <div class="parents-section">
 
@@ -413,7 +511,7 @@ h2 {
 
     <img
       id="parentsImage"
-      src="./mummydaddy.jpg"
+      src="./IMG-20261125-WA0011.jpg"
       alt="My beloved Mummy and Daddy"
     >
 
@@ -507,7 +605,7 @@ h2 {
 
 
 <!-- ================================= -->
-<!-- PAGE 3: LOVE LETTER + MEMORIES -->
+<!-- PAGE 3 -->
 <!-- ================================= -->
 
 <section class="page" data-page="3">
@@ -592,7 +690,7 @@ MADE WITH LOVE · FOR MUMMY & DADDY
 <script>
 
 // ======================================
-// COMPLETE LOVE LETTER
+// LOVE LETTER
 // ======================================
 
 const loveLetter = `మమ్మీ,
@@ -645,8 +743,94 @@ document.getElementById("letter").textContent = loveLetter;
 
 
 // ======================================
-// MUMMY & DADDY FIRST PAGE PHOTO
-// FILE: mummydaddy.jpg
+// BACKGROUND MUSIC
+// FILE: tete.mp3
+// ======================================
+
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+const musicLabel = document.getElementById("musicLabel");
+const musicBar = document.getElementById("musicBar");
+
+function updateMusicUI(playing) {
+
+  musicButton.textContent = playing ? "Ⅱ" : "▶";
+
+  musicLabel.textContent = playing
+    ? "NOW PLAYING ♡"
+    : "PLAY OUR SONG ♡";
+
+  musicBar.classList.toggle("playing",playing);
+
+}
+
+async function playMusic() {
+
+  try {
+
+    await music.play();
+
+    updateMusicUI(true);
+
+  } catch(error) {
+
+    updateMusicUI(false);
+
+  }
+
+}
+
+// Attempt automatic playback when page opens.
+
+window.addEventListener("load", () => {
+
+  playMusic();
+
+});
+
+// Music button for browsers that block autoplay.
+
+musicButton.addEventListener("click", () => {
+
+  if (music.paused) {
+
+    playMusic();
+
+  } else {
+
+    music.pause();
+
+    updateMusicUI(false);
+
+  }
+
+});
+
+// If autoplay was blocked, the first user interaction
+// also tries to start music. Do not interrupt other clicks.
+
+document.addEventListener("click", function startOnFirstInteraction() {
+
+  if (music.paused) {
+    playMusic();
+  }
+
+}, {once:true});
+
+music.addEventListener("play", () => updateMusicUI(true));
+
+music.addEventListener("pause", () => updateMusicUI(false));
+
+music.addEventListener("error", () => {
+
+  musicLabel.textContent = "SONG FILE NOT FOUND";
+
+});
+
+
+// ======================================
+// MUMMY & DADDY PHOTO
+// FILE: IMG-20261125-WA0011.jpg
 // ======================================
 
 const parentsImage =
@@ -665,20 +849,20 @@ parentsImage.onload = () => {
 
 parentsImage.onerror = () => {
 
-  parentsImage.style.display = "none";
+  parentsImage.style.display = "flex";
 
   parentsPlaceholder.style.display = "flex";
 
   parentsPlaceholder.innerHTML =
     "<span>♡</span>" +
-    "<span>మమ్మీ & డాడీ ❤️</span>" +
-    "<span>mummydaddy.jpg NOT FOUND</span>";
+    "<span>MUMMY & DADDY ❤️</span>" +
+    "<span>Parents photo not found</span>";
 
 };
 
 
 // ======================================
-// EXISTING 10 PHOTOS
+// EXISTING 10 MEMORY PHOTOS
 // FILES: 1.jpg TO 10.jpg
 // ======================================
 
@@ -737,7 +921,7 @@ photoPaths.forEach((path,index) => {
 
   gallery.appendChild(box);
 
-  img.loading = "eager";
+  img.loading = "lazy";
 
   img.src = path;
 
@@ -745,7 +929,7 @@ photoPaths.forEach((path,index) => {
 
 
 // ======================================
-// FULL SCREEN PHOTO VIEWER
+// PHOTO VIEWER
 // ======================================
 
 const modal =
@@ -762,8 +946,7 @@ function openPhoto(src) {
 
 }
 
-
-// MUMMY & DADDY PHOTO CLICK
+// Parents photo enlargement.
 
 parentsImage.addEventListener("click", () => {
 
@@ -778,8 +961,7 @@ parentsImage.addEventListener("click", () => {
 
 });
 
-
-// CLOSE BUTTON
+// Close button.
 
 document.getElementById("modalClose")
 .addEventListener("click", () => {
@@ -790,8 +972,7 @@ document.getElementById("modalClose")
 
 });
 
-
-// CLOSE WHEN CLICKING OUTSIDE PHOTO
+// Click outside.
 
 modal.addEventListener("click", event => {
 
@@ -805,8 +986,7 @@ modal.addEventListener("click", event => {
 
 });
 
-
-// ESCAPE KEY
+// Escape key.
 
 document.addEventListener("keydown", event => {
 
@@ -822,11 +1002,10 @@ document.addEventListener("keydown", event => {
 
 
 // ======================================
-// THREE PAGE NAVIGATION
+// PAGE NAVIGATION
 // ======================================
 
-const pages =
-  document.querySelectorAll(".page");
+const pages = document.querySelectorAll(".page");
 
 function showPage(number) {
 
@@ -854,13 +1033,11 @@ function showPage(number) {
 
 document.addEventListener("click", event => {
 
-  const button =
-    event.target.closest("[data-next]");
+  const button = event.target.closest("[data-next]");
 
   if (!button) return;
 
-  const number =
-    Number(button.dataset.next);
+  const number = Number(button.dataset.next);
 
   if (number >= 1 && number <= 3) {
 
