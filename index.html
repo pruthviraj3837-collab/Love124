@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pruthvi ❤️ Sadiya | A Message to My Parents</title>
+<title>Pruthvi ❤️ Sadiya</title>
 
 <style>
 :root {
@@ -13,9 +13,7 @@
   --teal: #39A9A3;
   --green: #75C9A5;
   --background: #E8F7F0;
-  --paper: #FFFFFF;
   --text: #294653;
-  --muted: #668B91;
 }
 
 * {
@@ -27,26 +25,25 @@
 body {
   min-height: 100vh;
   font-family: Georgia, "Noto Serif Telugu", serif;
-  background: linear-gradient(135deg, #E8F7F0, #D9F0F0, #EFFAF5);
+  background: linear-gradient(135deg,#E8F7F0,#D9F0F0,#EFFAF5);
   color: var(--text);
 }
 
 header {
-  background: linear-gradient(120deg, var(--dark-blue), var(--blue), var(--teal));
+  background: linear-gradient(120deg,var(--dark-blue),var(--blue),var(--teal));
   color: white;
-  padding: 18px 15px;
   text-align: center;
-  box-shadow: 0 4px 15px #102a4330;
+  padding: 20px 12px;
 }
 
 header h2 {
   letter-spacing: 2px;
-  font-size: 21px;
+  font-size: 22px;
 }
 
 header p {
-  margin-top: 6px;
   font-size: 12px;
+  margin-top: 7px;
   letter-spacing: 2px;
 }
 
@@ -56,48 +53,48 @@ header p {
 }
 
 #progress {
-  height: 5px;
   width: 33.33%;
-  background: linear-gradient(90deg, var(--green), var(--teal));
-  transition: width .4s ease;
+  height: 5px;
+  background: linear-gradient(90deg,var(--green),var(--teal));
+  transition: width .4s;
 }
 
 main {
-  max-width: 850px;
+  max-width: 900px;
   margin: 25px auto;
-  padding: 0 15px;
+  padding: 0 14px;
 }
 
 .page {
   display: none;
-  background: var(--paper);
+  background: white;
+  padding: 30px 24px;
   border: 1px solid #b9ded1;
   border-radius: 20px;
-  padding: 30px 24px;
   box-shadow: 0 12px 35px #102a4315;
-  animation: fadeIn .5s ease;
 }
 
 .page.active {
   display: block;
+  animation: fadeIn .45s ease;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {opacity:0;transform:translateY(10px)}
+  to {opacity:1;transform:translateY(0)}
 }
 
 .page-number {
-  color: var(--teal);
   text-align: center;
+  color: var(--teal);
   font-size: 13px;
   letter-spacing: 2px;
   margin-bottom: 15px;
 }
 
 h1 {
-  color: var(--dark-blue);
   text-align: center;
+  color: var(--dark-blue);
   font-size: 29px;
   margin-bottom: 18px;
 }
@@ -108,30 +105,37 @@ h2 {
 
 .subtitle {
   text-align: center;
-  color: var(--muted);
-  line-height: 1.8;
+  color: #668B91;
+  line-height: 1.9;
   margin-bottom: 20px;
 }
 
-.parents-photo {
-  display: block;
-  width: min(100%, 450px);
-  height: 310px;
-  object-fit: cover;
+.divider {
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg,var(--green),var(--blue));
   margin: 20px auto;
-  border-radius: 18px;
+  border-radius: 10px;
+}
+
+.parents-photo {
+  width: min(100%,450px);
+  height: 310px;
+  display: block;
+  margin: 20px auto;
+  object-fit: cover;
   border: 4px solid var(--green);
-  box-shadow: 0 8px 25px #102a4320;
+  border-radius: 18px;
+  cursor: pointer;
 }
 
 .photo-error {
   display: none;
+  padding: 15px;
   text-align: center;
-  padding: 20px;
   color: #a33;
   background: #fff0f0;
-  border-radius: 12px;
-  margin: 15px auto;
+  border-radius: 10px;
 }
 
 .message {
@@ -139,17 +143,16 @@ h2 {
   line-height: 2;
   text-align: justify;
   white-space: pre-line;
-  color: var(--text);
   margin-top: 20px;
 }
 
 .highlight {
-  background: linear-gradient(120deg, #e0f5ed, #e1f3f5);
+  background: linear-gradient(120deg,#e0f5ed,#e1f3f5);
   border-left: 4px solid var(--teal);
   border-radius: 12px;
   padding: 18px;
   margin: 20px 0;
-  line-height: 1.9;
+  line-height: 2;
 }
 
 .signature {
@@ -159,55 +162,46 @@ h2 {
   margin-top: 25px;
 }
 
-.divider {
-  width: 100px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--green), var(--blue));
-  margin: 20px auto;
-  border-radius: 10px;
-}
-
 .gallery-heading {
   text-align: center;
-  color: var(--dark-blue);
   margin: 25px 0 10px;
 }
 
 .gallery-subtitle {
   text-align: center;
-  color: var(--muted);
-  margin-bottom: 18px;
+  color: #668B91;
+  margin-bottom: 20px;
 }
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 12px;
   margin: 20px 0;
 }
 
 .gallery img {
-  display: block;
   width: 100%;
   height: 190px;
   object-fit: cover;
+  display: block;
   border-radius: 13px;
   border: 2px solid var(--green);
   cursor: pointer;
   box-shadow: 0 5px 15px #102a4318;
-  transition: transform .25s, box-shadow .25s;
+  transition: transform .25s;
 }
 
-.gallery img:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 9px 20px #102a4330;
+.gallery img:hover,
+.parents-photo:hover {
+  transform: scale(1.02);
 }
 
 .final-message {
   text-align: center;
   padding: 22px 12px;
   line-height: 2;
-  background: linear-gradient(135deg, #e7f8ef, #e6f5f6);
+  background: linear-gradient(135deg,#e7f8ef,#e6f5f6);
   border-radius: 15px;
   margin-top: 25px;
 }
@@ -221,18 +215,12 @@ h2 {
 
 button {
   border: none;
-  padding: 13px 25px;
+  padding: 13px 23px;
   border-radius: 30px;
-  background: linear-gradient(120deg, var(--dark-blue), var(--teal));
+  background: linear-gradient(120deg,var(--dark-blue),var(--teal));
   color: white;
   font-size: 15px;
   cursor: pointer;
-  box-shadow: 0 4px 12px #102a4325;
-}
-
-button:hover {
-  opacity: .9;
-  transform: translateY(-1px);
 }
 
 button:disabled {
@@ -240,15 +228,18 @@ button:disabled {
   cursor: not-allowed;
 }
 
+/* SLIDESHOW MODAL */
+
 .modal {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: #071b29f2;
+  background: rgba(3,18,30,.97);
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  flex-direction: column;
+  padding: 65px 12px 25px;
 }
 
 .modal.show {
@@ -256,27 +247,56 @@ button:disabled {
 }
 
 .modal img {
-  max-width: 95%;
-  max-height: 85vh;
+  max-width: 94%;
+  max-height: 72vh;
   object-fit: contain;
   border: 3px solid var(--green);
   border-radius: 12px;
 }
 
-.close-modal {
+.modal-top {
   position: absolute;
-  top: 18px;
-  right: 22px;
+  top: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
   color: white;
-  font-size: 35px;
-  cursor: pointer;
-  background: none;
-  border: none;
-  box-shadow: none;
-  padding: 5px 12px;
 }
 
-@media (max-width: 600px) {
+.modal-top span {
+  font-size: 14px;
+}
+
+.close-modal {
+  font-size: 32px;
+  padding: 2px 12px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.slide-controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.slide-controls button {
+  min-width: 95px;
+  padding: 11px 17px;
+}
+
+.slide-caption {
+  color: white;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
   main {
     margin: 15px auto;
     padding: 0 10px;
@@ -300,7 +320,7 @@ button:disabled {
   }
 
   .gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 9px;
   }
 
@@ -308,8 +328,8 @@ button:disabled {
     height: 155px;
   }
 
-  button {
-    padding: 12px 20px;
+  .modal img {
+    max-height: 65vh;
   }
 }
 </style>
@@ -326,6 +346,7 @@ button:disabled {
   <div id="progress"></div>
 </div>
 
+<!-- BACKGROUND MUSIC -->
 <audio id="backgroundMusic" autoplay loop preload="auto">
   <source src="./tete.mp3" type="audio/mpeg">
 </audio>
@@ -334,6 +355,7 @@ button:disabled {
 
 <!-- PAGE 1 -->
 <section class="page active" data-page="1">
+
   <div class="page-number">PAGE 01 — WITH LOVE AND RESPECT</div>
 
   <h1>హలో మమ్మీ, డాడీ ❤️</h1>
@@ -349,12 +371,13 @@ button:disabled {
     class="parents-photo"
     src="./mummydaddy.jpg"
     alt="My beloved Mummy and Daddy"
+    onclick="openSlideshow(0)"
     onerror="this.style.display='none';document.getElementById('photoError').style.display='block';"
   >
 
   <div id="photoError" class="photo-error">
-    Parents photo not found. Please check that the exact filename is
-    <strong>mummydaddy.jpg</strong> in your GitHub repository.
+    Parents photo not found. Check the filename:
+    mummydaddy.jpg
   </div>
 
   <div class="highlight">
@@ -376,6 +399,7 @@ button:disabled {
 
 <!-- PAGE 2 -->
 <section class="page" data-page="2">
+
   <div class="page-number">PAGE 02 — MY HEART'S WORDS</div>
 
   <h1>మమ్మీ, డాడీ... ❤️</h1>
@@ -383,13 +407,20 @@ button:disabled {
   <div class="divider"></div>
 
   <p class="message">
-    
-    మమ్మీ, 
-    
-        నేను ఒక అమ్మాయిని లవ్ చేస్తున 5 ఇయర్స్ నుంచి ఆ అమాయిని తప్ప నేను ఇంకా ఎవర్ని నా లైఫ్ లో ఊహించుకోవడానికి లేను, ఉంటే తనతో ఉంటా లేకపోతే నా పెళ్లి అనే టాపికే లేదు, మీరు కూడా పెళ్లి అనే టాపిక్ తీసుక్రవోదు, a పిల పేరు సాధియా మన కాస్ట్ కాదు, మన మతం కూడా కాదు, అలాంటి పట్టింపులు కూడా నాకు లేవు, 
-        నేను చిన్నపుడు పెద్దయినక ఏమయితనో అని భయం ఉండే, కానీ ఇపుడు ఒక జాబ్ చేస్తున అంటే దానికి కారణం మాత్రమ ఆమెనే, నాకు మస్తు ధైర్యం ఇచ్చింది, నాకు ప్రాబ్లం ఓస్తే నా పక్కనే ఉండే, నాకోసం ఎన్నో చేసింది, కానీ నేను నేనే చూసుకోలేకపోయినా, మీ కోసం ఎన్నో ఒదిలకోవడ్నికి సిద్ధం అయిన, ఆకాష్ గాడు చేసిన పని వల్ల...అని మూసుకొని కూర్చుందాం అనుకున, మీ హ్యాపీనెస్ నా హ్యాపీనెస్ అనుకున,  కానీ తర్వాత అర్థం అయింది తప్ప చేస్తున అని, నేను ఇష్టపడే పిల్లని నేను వదులోవడానికి సిద్ధం గా లేను, 
-        మాట ఇస్తానా తను నీ పేద కోడలుగా మన ఇంటికి చిన్న మచ్చ కూడా రానివ్వదు, నాకు a నమ్మకం ఉంది, వాల ఇంట్లో వాళ్ళ మా పెళ్ళికి ఒప్పుకుంటారు, నేను లైఫ్ లో నేను కావాలని అనుకుంది ఏది నా దగ్గరికి రాలేదు, ఏది ఒకటే  అడుగుతున నాకు తను కావాలి, నాకు ఉన్న ప్రపంచం మమ్మీ, డాడీ, తను, ఇ జాబ్ ఇవి తప ఇంకా ఏవీ నా మైండ్ లో లేవు, మిమ్మల్ని చూసుకుంటూ తనతో ఉందాం అనుకుంటున్న, పెద్దవాళ్ళ సంక్షమల నా పెళ్లి చేసుకుందాం అనుకుంటున్న, దయచేసి నాకు తనని ఇవండీ, నా నిర్ణయంలో ఎలాంటి మార్పులు ఉండవు, ఉంటే తనతో ఉంటా లేకపోతే ఏకాకి లాగా బతికేస్త. తను అంటే నాకు మస్తు ఇష్టం, చెప్పింది చెప్పిన, ఇంకా ఆలోచన చేసి నిర్ణయం తీసుకుంటారు అనుకుంటున్న. 
-        ఎవరిని నొపించి e పెళ్ళి చేసుకుందాం అనుకుంటాలే, అందరికి ఇష్టా పూర్వకణంగా చేసుకుందాం అనుకుంటున్న, నేను అర్ధం చేసుకుంటారు అనుకుంటున్న.
+మమ్మీ, నేను ఒక అమ్మాయిని లవ్ చేస్తున్నాను. ఆమె పేరు సాదియా.
+
+ఈ విషయం మీతో చెప్పాలని చాలా రోజులుగా అనుకుంటున్నాను.
+మీ దగ్గర ఏ విషయాన్ని దాచకుండా, నా జీవితంలో ముఖ్యమైన ఈ విషయాన్ని మీతో పంచుకోవాలనుకుంటున్నాను.
+
+సాదియా నా జీవితంలో ఒక ప్రత్యేకమైన వ్యక్తి. ఆమెను నేను మనస్ఫూర్తిగా ఇష్టపడుతున్నాను. మా ఇద్దరి మధ్య ఉన్న అనుబంధం నాకు చాలా విలువైనది.
+
+నా ప్రేమ గురించి చెప్పేటప్పుడు మీ మనసులో ఎన్నో ప్రశ్నలు రావచ్చు. మీ ఆలోచనలు, మీ అభిప్రాయాలు, మీ కుటుంబ విలువలు నాకు చాలా ముఖ్యం.
+
+నేను మీకు వ్యతిరేకంగా వెళ్లాలని అనుకోవడం లేదు. మీకు తెలియకుండా ఎలాంటి నిర్ణయం తీసుకోవాలని కూడా అనుకోవడం లేదు.
+
+నా జీవితంలో మీరు ఇచ్చిన ప్రేమ, పెంపకం, విలువలను ఎప్పటికీ మర్చిపోను.
+
+మీరు నా మాటను అర్థం చేసుకుని, మా ఇద్దరి గురించి ఆలోచించి, మాకు మీ ఆశీర్వాదం ఇస్తారని ఆశిస్తున్నాను.
   </p>
 
   <div class="highlight">
@@ -406,6 +437,7 @@ button:disabled {
 
 <!-- PAGE 3 -->
 <section class="page" data-page="3">
+
   <div class="page-number">PAGE 03 — OUR MEMORIES</div>
 
   <h1>మా చిన్న ప్రపంచం ❤️</h1>
@@ -417,35 +449,35 @@ button:disabled {
   </p>
 
   <h2 class="gallery-heading">♡ Our Memories ♡</h2>
-  <p class="gallery-subtitle">All 10 photos together</p>
+  <p class="gallery-subtitle">Tap any photo to start the slideshow</p>
 
-  <!-- ALL TEN PHOTOS VISIBLE -->
+  <!-- ALL 10 PHOTOS -->
   <div class="gallery">
-    <img src="./1.jpg" alt="Memory 1" onclick="openPhoto(this.src)">
-    <img src="./2.jpg" alt="Memory 2" onclick="openPhoto(this.src)">
-    <img src="./3.jpg" alt="Memory 3" onclick="openPhoto(this.src)">
-    <img src="./4.jpg" alt="Memory 4" onclick="openPhoto(this.src)">
-    <img src="./5.jpg" alt="Memory 5" onclick="openPhoto(this.src)">
-    <img src="./6.jpg" alt="Memory 6" onclick="openPhoto(this.src)">
-    <img src="./7.jpg" alt="Memory 7" onclick="openPhoto(this.src)">
-    <img src="./8.jpg" alt="Memory 8" onclick="openPhoto(this.src)">
-    <img src="./9.jpg" alt="Memory 9" onclick="openPhoto(this.src)">
-    <img src="./10.jpg" alt="Memory 10" onclick="openPhoto(this.src)">
+    <img src="./1.jpg" alt="Memory 1" onclick="openSlideshow(1)">
+    <img src="./2.jpg" alt="Memory 2" onclick="openSlideshow(2)">
+    <img src="./3.jpg" alt="Memory 3" onclick="openSlideshow(3)">
+    <img src="./4.jpg" alt="Memory 4" onclick="openSlideshow(4)">
+    <img src="./5.jpg" alt="Memory 5" onclick="openSlideshow(5)">
+    <img src="./6.jpg" alt="Memory 6" onclick="openSlideshow(6)">
+    <img src="./7.jpg" alt="Memory 7" onclick="openSlideshow(7)">
+    <img src="./8.jpg" alt="Memory 8" onclick="openSlideshow(8)">
+    <img src="./9.jpg" alt="Memory 9" onclick="openSlideshow(9)">
+    <img src="./10.jpg" alt="Memory 10" onclick="openSlideshow(10)">
   </div>
 
   <div class="final-message">
     <h2>మమ్మీ, డాడీ ❤️</h2>
 
     <p class="message" style="text-align:center">
-      నా జీవితంలో మీ ఇద్దరి స్థానం ఎప్పటికీ మారదు.
+నా జీవితంలో మీ ఇద్దరి స్థానం ఎప్పటికీ మారదు.
 
-      నా ప్రేమను అర్థం చేసుకుని, మా ఇద్దరికీ మీ ఆశీర్వాదం
-      ఇస్తారని మనస్ఫూర్తిగా కోరుకుంటున్నాను.
+నా ప్రేమను అర్థం చేసుకుని, మా ఇద్దరికీ మీ ఆశీర్వాదం
+ఇస్తారని మనస్ఫూర్తిగా కోరుకుంటున్నాను.
 
-      మీ నిర్ణయాన్ని గౌరవిస్తాను.
-      మీ ప్రేమ, మీ ఆశీర్వాదం నాకు ఎప్పటికీ కావాలి.
+మీ నిర్ణయాన్ని గౌరవిస్తాను.
+మీ ప్రేమ, మీ ఆశీర్వాదం నాకు ఎప్పటికీ కావాలి.
 
-      Thank you for everything, Mummy and Daddy.
+Thank you for everything, Mummy and Daddy.
     </p>
 
     <div class="signature">
@@ -463,14 +495,30 @@ button:disabled {
 
 </main>
 
-<!-- FULLSCREEN PHOTO VIEWER -->
-<div class="modal" id="photoModal" onclick="closePhoto()">
-  <button class="close-modal" onclick="closePhoto()">×</button>
-  <img id="modalImage" src="" alt="Full size memory"
-       onclick="event.stopPropagation()">
+<!-- FULLSCREEN SLIDESHOW -->
+<div class="modal" id="photoModal">
+
+  <div class="modal-top">
+    <span>♡ OUR MEMORIES ♡</span>
+    <button class="close-modal" onclick="closeSlideshow()">×</button>
+  </div>
+
+  <img id="modalImage" src="" alt="Memory slideshow">
+
+  <div class="slide-caption" id="slideCaption"></div>
+
+  <div class="slide-controls">
+    <button onclick="previousSlide()">← Previous</button>
+    <button id="slidePlayButton" onclick="toggleSlideshow()">❚❚ Pause</button>
+    <button onclick="nextSlide()">Next →</button>
+  </div>
+
 </div>
 
 <script>
+
+/* PAGE NAVIGATION */
+
 let currentPage = 1;
 const totalPages = 3;
 
@@ -490,7 +538,7 @@ function showPage(page) {
   document.getElementById("progress").style.width =
     (currentPage / totalPages * 100) + "%";
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function changePage(direction) {
@@ -501,36 +549,154 @@ function changePage(direction) {
   }
 }
 
-function openPhoto(src) {
-  document.getElementById("modalImage").src = src;
-  document.getElementById("photoModal").classList.add("show");
+/* ALL PHOTO FILES */
+
+const photos = [
+  "./mummydaddy.jpg",
+  "./1.jpg",
+  "./2.jpg",
+  "./3.jpg",
+  "./4.jpg",
+  "./5.jpg",
+  "./6.jpg",
+  "./7.jpg",
+  "./8.jpg",
+  "./9.jpg",
+  "./10.jpg"
+];
+
+let slideIndex = 0;
+let slideTimer = null;
+let slideshowPlaying = true;
+
+const modal = document.getElementById("photoModal");
+const modalImage = document.getElementById("modalImage");
+const slideCaption = document.getElementById("slideCaption");
+const slidePlayButton = document.getElementById("slidePlayButton");
+
+/* OPEN SLIDESHOW FROM ANY PHOTO */
+
+function openSlideshow(index) {
+  slideIndex = index;
+  modal.classList.add("show");
+  slideshowPlaying = true;
+  showSlide();
+  startSlideshow();
 }
 
-function closePhoto() {
-  document.getElementById("photoModal").classList.remove("show");
+/* DISPLAY CURRENT PHOTO */
+
+function showSlide() {
+  modalImage.src = photos[slideIndex];
+
+  slideCaption.textContent =
+    "Photo " + (slideIndex + 1) + " of " + photos.length;
+
+  slidePlayButton.textContent =
+    slideshowPlaying ? "❚❚ Pause" : "▶ Play";
 }
 
-document.addEventListener("keydown", function(event) {
-  if (event.key === "Escape") closePhoto();
-});
+/* NEXT PHOTO */
 
-// Background music: loop continuously.
-// Browsers may require one user interaction before allowing sound.
-const music = document.getElementById("backgroundMusic");
-music.loop = true;
-music.volume = 1;
+function nextSlide() {
+  slideIndex = (slideIndex + 1) % photos.length;
+  showSlide();
+}
 
-function startMusic() {
-  if (music.paused) {
-    music.play().catch(() => {});
+/* PREVIOUS PHOTO */
+
+function previousSlide() {
+  slideIndex = (slideIndex - 1 + photos.length) % photos.length;
+  showSlide();
+}
+
+/* AUTOMATIC SLIDESHOW */
+
+function startSlideshow() {
+  clearInterval(slideTimer);
+
+  if (slideshowPlaying) {
+    slideTimer = setInterval(nextSlide, 3000);
   }
 }
 
-startMusic();
+/* PAUSE / PLAY SLIDESHOW */
+
+function toggleSlideshow() {
+  slideshowPlaying = !slideshowPlaying;
+
+  if (slideshowPlaying) {
+    startSlideshow();
+  } else {
+    clearInterval(slideTimer);
+  }
+
+  showSlide();
+}
+
+/* CLOSE SLIDESHOW */
+
+function closeSlideshow() {
+  modal.classList.remove("show");
+  clearInterval(slideTimer);
+}
+
+/* KEYBOARD CONTROLS */
+
+document.addEventListener("keydown", function(event) {
+  if (!modal.classList.contains("show")) return;
+
+  if (event.key === "Escape") closeSlideshow();
+  if (event.key === "ArrowRight") nextSlide();
+  if (event.key === "ArrowLeft") previousSlide();
+});
+
+/* BACKGROUND MUSIC */
+
+const music = document.getElementById("backgroundMusic");
+
+music.loop = true;
+music.volume = 1;
+
+/* TRY TO START MUSIC WHEN PAGE LOADS */
+
+function startMusic() {
+  if (!music.paused) return;
+
+  music.play().catch(function() {
+    // Browser may require the visitor to interact first.
+  });
+}
+
+/* TRY AUTOPLAY */
 
 window.addEventListener("load", startMusic);
-document.addEventListener("pointerdown", startMusic, { once: true });
-document.addEventListener("touchstart", startMusic, { once: true });
+startMusic();
+
+/* FIRST TAP OR CLICK ANYWHERE STARTS MUSIC */
+
+function firstInteraction() {
+  startMusic();
+
+  document.removeEventListener("pointerdown", firstInteraction);
+  document.removeEventListener("touchstart", firstInteraction);
+  document.removeEventListener("click", firstInteraction);
+}
+
+document.addEventListener("pointerdown", firstInteraction);
+document.addEventListener("touchstart", firstInteraction);
+document.addEventListener("click", firstInteraction);
+
+/* REPLAY THE SAME SONG WHEN IT ENDS */
+
+music.addEventListener("ended", function() {
+  music.currentTime = 0;
+  music.play().catch(function() {});
+});
+
+/* DO NOT STOP OR RESTART MUSIC WHEN OPENING PHOTOS
+   OR CHANGING PAGES */
+
 </script>
 
 </body>
