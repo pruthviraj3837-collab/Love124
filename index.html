@@ -4,21 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#4b172e">
+<meta name="theme-color" content="#351323">
 
 <title>PRUTHVI SADIYA | Our Love Story ❤️</title>
 
 <style>
 :root {
-  --wine:#581d38;
-  --burgundy:#401328;
-  --rose:#b76e83;
-  --gold:#c6a46a;
-  --cream:#fffaf5;
+  --wine:#50172f;
+  --burgundy:#351323;
+  --rose:#c17b91;
+  --gold:#c9a66b;
+  --cream:#fffaf6;
   --paper:#fffdf9;
-  --background:#f5eee9;
-  --text:#49343d;
-  --muted:#917680;
+  --background:#f3e9e9;
+  --text:#46333d;
+  --muted:#927681;
 }
 
 * {
@@ -31,7 +31,7 @@ html {
 
 body {
   margin:0;
-  background:var(--background);
+  background:linear-gradient(135deg,#f6eeee,#eadde3);
   color:var(--text);
   font-family:"Noto Sans Telugu","Nirmala UI","Gautami",sans-serif;
 }
@@ -45,72 +45,42 @@ button {
   top:0;
   z-index:10;
   min-height:62px;
-  background:var(--cream);
-  border-bottom:1px solid #e8d8d0;
+  background:var(--burgundy);
   padding:10px 18px;
   display:flex;
   align-items:center;
   justify-content:space-between;
+  box-shadow:0 3px 15px #35132325;
 }
 
 .brand {
-  color:var(--wine);
+  color:#f6dfc5;
   font-family:Georgia,serif;
   font-size:18px;
   letter-spacing:1px;
 }
 
 .page-number {
-  color:var(--muted);
+  color:#e6c8d1;
   font-size:13px;
 }
 
 .progress {
   height:3px;
-  background:#eadbd2;
+  background:#dfc9d1;
 }
 
 .progress-fill {
   width:33.33%;
   height:100%;
-  background:linear-gradient(90deg,var(--wine),var(--gold));
+  background:linear-gradient(90deg,var(--rose),var(--gold));
   transition:width .4s;
 }
 
-/* MUSIC PLAYER */
+/* HIDDEN BACKGROUND MUSIC */
 
-.music-bar {
-  position:fixed;
-  z-index:20;
-  right:14px;
-  bottom:18px;
-  display:flex;
-  align-items:center;
-  gap:9px;
-  padding:9px 14px;
-  border-radius:35px;
-  background:var(--burgundy);
-  color:white;
-  box-shadow:0 5px 22px #40132835;
-}
-
-.music-button {
-  border:0;
-  color:white;
-  background:transparent;
-  cursor:pointer;
-  font-size:19px;
-  min-width:30px;
-  min-height:30px;
-}
-
-.music-label {
-  font-size:12px;
-  letter-spacing:.5px;
-}
-
-.music-bar.playing {
-  background:var(--wine);
+#backgroundMusic {
+  display:none;
 }
 
 /* PAGES */
@@ -144,9 +114,9 @@ button {
   max-width:780px;
   padding:38px 28px;
   background:var(--paper);
-  border:1px solid #e6d5c8;
-  border-radius:7px;
-  box-shadow:0 15px 45px #40132812;
+  border:1px solid #d9bdc5;
+  border-radius:12px;
+  box-shadow:0 15px 45px #35132318;
   position:relative;
 }
 
@@ -154,7 +124,8 @@ button {
   content:"";
   position:absolute;
   inset:8px;
-  border:1px solid #eee2d8;
+  border:1px solid #ead9d9;
+  border-radius:7px;
   pointer-events:none;
 }
 
@@ -171,7 +142,7 @@ button {
 }
 
 .eyebrow {
-  color:#a47b69;
+  color:#a17b66;
   font-size:11px;
   letter-spacing:3px;
   margin:14px 0;
@@ -193,14 +164,14 @@ h2 {
 .intro {
   font-size:16px;
   line-height:2.2;
-  color:#806b63;
+  color:#806b73;
   margin:23px 0;
 }
 
 .divider {
   width:100px;
-  height:1px;
-  background:var(--gold);
+  height:2px;
+  background:linear-gradient(90deg,var(--rose),var(--gold));
   margin:27px auto;
 }
 
@@ -214,7 +185,7 @@ h2 {
 
 .btn {
   border:1px solid var(--wine);
-  background:var(--wine);
+  background:linear-gradient(135deg,var(--wine),var(--burgundy));
   color:white;
   padding:13px 25px;
   border-radius:30px;
@@ -229,9 +200,9 @@ h2 {
 }
 
 .btn.secondary {
-  background:#f4ebe7;
+  background:#f4e8ec;
   color:var(--wine);
-  border-color:#e6d4cc;
+  border-color:#e2cbd3;
   box-shadow:none;
 }
 
@@ -241,7 +212,7 @@ h2 {
   overflow-wrap:anywhere;
   font-size:17px;
   line-height:2.15;
-  color:#493b39;
+  color:#493b43;
 }
 
 /* PARENTS PHOTO */
@@ -249,9 +220,9 @@ h2 {
 .parents-section {
   margin:23px 0 28px;
   padding:22px 15px 25px;
-  border:1px solid #dfc6b4;
+  border:1px solid var(--gold);
   border-radius:16px;
-  background:linear-gradient(145deg,#fffaf5,#f4e8e5);
+  background:linear-gradient(145deg,#fffaf5,#f1e4e9);
   box-shadow:0 9px 28px #581d3810;
 }
 
@@ -262,7 +233,7 @@ h2 {
 }
 
 .parents-subtitle {
-  color:#8e7073;
+  color:#8e707a;
   font-size:14px;
   line-height:2;
   margin:12px 0 20px;
@@ -324,7 +295,7 @@ h2 {
   aspect-ratio:1;
   overflow:hidden;
   position:relative;
-  border:1px solid #dfc5b9;
+  border:1px solid #d9bdc5;
   border-radius:11px;
   background:#f8efeb;
 }
@@ -337,6 +308,9 @@ h2 {
   cursor:zoom-in;
 }
 
+/* Images retain their original appearance.
+   No filters or colour overlays are applied. */
+
 .placeholder {
   width:100%;
   height:100%;
@@ -345,7 +319,7 @@ h2 {
   align-items:center;
   justify-content:center;
   gap:8px;
-  color:#a47c79;
+  color:#a47c89;
   font-size:13px;
 }
 
@@ -364,7 +338,7 @@ h2 {
 }
 
 .footer {
-  color:#a1847c;
+  color:#a1848c;
   font-size:11px;
   letter-spacing:1px;
   margin-top:30px;
@@ -437,11 +411,6 @@ h2 {
   .parents-photo-frame img {
     max-height:320px;
   }
-
-  .music-bar {
-    right:10px;
-    bottom:12px;
-  }
 }
 </style>
 </head>
@@ -464,12 +433,6 @@ h2 {
 <audio id="backgroundMusic" loop preload="auto">
   <source src="./tete.mp3" type="audio/mpeg">
 </audio>
-
-<div class="music-bar" id="musicBar">
-  <button class="music-button" id="musicButton"
-          aria-label="Play or pause music">▶</button>
-  <span class="music-label" id="musicLabel">PLAY OUR SONG ♡</span>
-</div>
 
 
 <!-- ================================= -->
@@ -690,7 +653,7 @@ MADE WITH LOVE · FOR MUMMY & DADDY
 <script>
 
 // ======================================
-// LOVE LETTER
+// LOVE LETTER - ORIGINAL WORDING
 // ======================================
 
 const loveLetter = `మమ్మీ,
@@ -743,94 +706,77 @@ document.getElementById("letter").textContent = loveLetter;
 
 
 // ======================================
-// BACKGROUND MUSIC
-// FILE: tete.mp3
+// BACKGROUND MUSIC - tete.mp3
+// NO VISIBLE PLAY/PAUSE BUTTON
 // ======================================
 
 const music = document.getElementById("backgroundMusic");
-const musicButton = document.getElementById("musicButton");
-const musicLabel = document.getElementById("musicLabel");
-const musicBar = document.getElementById("musicBar");
-
-function updateMusicUI(playing) {
-
-  musicButton.textContent = playing ? "Ⅱ" : "▶";
-
-  musicLabel.textContent = playing
-    ? "NOW PLAYING ♡"
-    : "PLAY OUR SONG ♡";
-
-  musicBar.classList.toggle("playing",playing);
-
-}
 
 async function playMusic() {
+  if (!music || !music.paused) return;
 
   try {
-
+    music.volume = 1;
     await music.play();
-
-    updateMusicUI(true);
-
-  } catch(error) {
-
-    updateMusicUI(false);
-
+  } catch (error) {
+    // Browser may block autoplay.
+    // First visitor interaction will retry.
   }
-
 }
 
-// Attempt automatic playback when page opens.
+// Try playing as soon as the page loads.
+playMusic();
 
-window.addEventListener("load", () => {
+// Retry after page load.
+window.addEventListener("load", playMusic);
 
+// First tap anywhere starts music if autoplay was blocked.
+function startMusicOnInteraction() {
+  if (music.paused) {
+    playMusic();
+  }
+
+  document.removeEventListener(
+    "pointerdown",
+    startMusicOnInteraction
+  );
+
+  document.removeEventListener(
+    "touchstart",
+    startMusicOnInteraction
+  );
+
+  document.removeEventListener(
+    "click",
+    startMusicOnInteraction
+  );
+}
+
+document.addEventListener(
+  "pointerdown",
+  startMusicOnInteraction
+);
+
+document.addEventListener(
+  "touchstart",
+  startMusicOnInteraction
+);
+
+document.addEventListener(
+  "click",
+  startMusicOnInteraction
+);
+
+// Keep music running when navigating between pages.
+music.addEventListener("ended", () => {
+  music.currentTime = 0;
   playMusic();
-
-});
-
-// Music button for browsers that block autoplay.
-
-musicButton.addEventListener("click", () => {
-
-  if (music.paused) {
-
-    playMusic();
-
-  } else {
-
-    music.pause();
-
-    updateMusicUI(false);
-
-  }
-
-});
-
-// If autoplay was blocked, the first user interaction
-// also tries to start music. Do not interrupt other clicks.
-
-document.addEventListener("click", function startOnFirstInteraction() {
-
-  if (music.paused) {
-    playMusic();
-  }
-
-}, {once:true});
-
-music.addEventListener("play", () => updateMusicUI(true));
-
-music.addEventListener("pause", () => updateMusicUI(false));
-
-music.addEventListener("error", () => {
-
-  musicLabel.textContent = "SONG FILE NOT FOUND";
-
 });
 
 
 // ======================================
 // MUMMY & DADDY PHOTO
-// FILE: IMG-20261125-WA0011.jpg
+// ORIGINAL IMAGE FILE
 // ======================================
 
 const parentsImage =
@@ -840,30 +786,24 @@ const parentsPlaceholder =
   document.getElementById("parentsPlaceholder");
 
 parentsImage.onload = () => {
-
   parentsImage.style.display = "block";
-
   parentsPlaceholder.style.display = "none";
-
 };
 
 parentsImage.onerror = () => {
-
-  parentsImage.style.display = "flex";
-
+  parentsImage.style.display = "none";
   parentsPlaceholder.style.display = "flex";
 
   parentsPlaceholder.innerHTML =
     "<span>♡</span>" +
     "<span>MUMMY & DADDY ❤️</span>" +
     "<span>Parents photo not found</span>";
-
 };
 
 
 // ======================================
 // EXISTING 10 MEMORY PHOTOS
-// FILES: 1.jpg TO 10.jpg
+// ORIGINAL FILES: 1.jpg TO 10.jpg
 // ======================================
 
 const gallery = document.getElementById("gallery");
@@ -891,38 +831,27 @@ photoPaths.forEach((path,index) => {
   img.alt = `Love memory ${index+1}`;
 
   img.onload = () => {
-
     img.style.display = "block";
-
     placeholder.style.display = "none";
-
   };
 
   img.onerror = () => {
-
     img.style.display = "none";
-
     placeholder.style.display = "flex";
 
     placeholder.innerHTML =
       `<span>♡</span><span>PHOTO ${index+1} NOT FOUND</span>`;
-
   };
 
   img.addEventListener("click", () => {
-
     openPhoto(img.src);
-
   });
 
   box.appendChild(placeholder);
-
   box.appendChild(img);
-
   gallery.appendChild(box);
 
   img.loading = "lazy";
-
   img.src = path;
 
 });
@@ -939,63 +868,47 @@ const modalImage =
   document.getElementById("modalImage");
 
 function openPhoto(src) {
-
   modalImage.src = src;
-
   modal.classList.add("open");
-
 }
 
 // Parents photo enlargement.
-
 parentsImage.addEventListener("click", () => {
 
   if (
     parentsImage.complete &&
     parentsImage.naturalWidth > 0
   ) {
-
     openPhoto(parentsImage.src);
-
   }
 
 });
 
 // Close button.
-
 document.getElementById("modalClose")
 .addEventListener("click", () => {
 
   modal.classList.remove("open");
-
   modalImage.src = "";
 
 });
 
 // Click outside.
-
 modal.addEventListener("click", event => {
 
   if (event.target === modal) {
-
     modal.classList.remove("open");
-
     modalImage.src = "";
-
   }
 
 });
 
 // Escape key.
-
 document.addEventListener("keydown", event => {
 
   if (event.key === "Escape") {
-
     modal.classList.remove("open");
-
     modalImage.src = "";
-
   }
 
 });
@@ -1040,9 +953,7 @@ document.addEventListener("click", event => {
   const number = Number(button.dataset.next);
 
   if (number >= 1 && number <= 3) {
-
     showPage(number);
-
   }
 
 });
