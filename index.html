@@ -185,6 +185,76 @@ h2 {
   color:#493b39;
 }
 
+/* MUMMY AND DADDY PHOTO */
+
+.parents-section {
+  margin:22px 0 28px;
+  padding:20px 14px 24px;
+  border:1px solid #e4cbbd;
+  border-radius:15px;
+  background:linear-gradient(145deg,#fffaf5,#f7eae5);
+  box-shadow:0 8px 25px #79394e12;
+}
+
+.parents-title {
+  color:var(--wine);
+  font-size:24px;
+  margin:5px 0;
+}
+
+.parents-subtitle {
+  color:#9a7770;
+  font-size:14px;
+  line-height:2;
+  margin:10px 0 18px;
+}
+
+.parents-photo-frame {
+  width:100%;
+  max-width:440px;
+  margin:0 auto;
+  padding:9px;
+  border:2px solid var(--gold);
+  border-radius:12px;
+  background:#fffdf9;
+  box-shadow:0 10px 30px #79394e20;
+  overflow:hidden;
+}
+
+.parents-photo-frame img {
+  display:none;
+  width:100%;
+  max-height:390px;
+  object-fit:contain;
+  border-radius:6px;
+  cursor:zoom-in;
+}
+
+.parents-placeholder {
+  min-height:200px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  color:#a47c79;
+  font-size:14px;
+}
+
+.parents-placeholder span:first-child {
+  font-size:45px;
+}
+
+.parents-caption {
+  color:var(--wine);
+  font-size:19px;
+  line-height:2;
+  margin-top:18px;
+  font-weight:bold;
+}
+
+/* MEMORIES GALLERY */
+
 .gallery {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -221,7 +291,9 @@ h2 {
   font-size:14px;
 }
 
-.placeholder span:first-child { font-size:28px; }
+.placeholder span:first-child {
+  font-size:28px;
+}
 
 .signature {
   font-family:Georgia,serif;
@@ -238,6 +310,8 @@ h2 {
   margin-top:30px;
 }
 
+/* FULL SCREEN PHOTO VIEWER */
+
 .modal {
   display:none;
   position:fixed;
@@ -249,7 +323,9 @@ h2 {
   padding:20px;
 }
 
-.modal.open { display:flex; }
+.modal.open {
+  display:flex;
+}
 
 .modal img {
   max-width:100%;
@@ -279,14 +355,17 @@ h2 {
   .letter { font-size:15px; line-height:2.1; }
   .btn { padding:12px 19px; }
   .gallery { gap:9px; }
+  .parents-photo-frame img { max-height:320px; }
 }
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header class="topbar">
-  <div class="brand">♡ PRUTHVISADIYA</div>
+  <div class="brand">♡ PRUTHVI SADIYA</div>
   <div class="page-number" id="pageNumber">01 / 03</div>
 </header>
 
@@ -294,14 +373,58 @@ h2 {
   <div class="progress-fill" id="progressFill"></div>
 </div>
 
+
+<!-- ================================= -->
+<!-- PAGE 1: MUMMY DADDY INTRODUCTION -->
+<!-- ================================= -->
+
 <section class="page active" data-page="1">
+
 <div class="paper">
 <div class="content">
 
 <div class="heart">♡</div>
+
 <div class="eyebrow">A LETTER FROM YOUR SON</div>
 
 <h1>హలో మమ్మీ, డాడీ ❤️</h1>
+
+<!-- PARENTS PHOTO ON FIRST PAGE -->
+
+<div class="parents-section">
+
+  <div class="heart">❤️</div>
+
+  <h2 class="parents-title">నా ప్రపంచం ❤️</h2>
+
+  <p class="parents-subtitle">
+    నా జీవితంలో నాకు అన్నీ ఇచ్చిన నా అమ్మా నాన్న...
+    <br>
+    మీ ప్రేమే నా బలం. మీ ఆశీర్వాదాలే నా ప్రపంచం.
+  </p>
+
+  <div class="parents-photo-frame">
+
+    <div class="parents-placeholder" id="parentsPlaceholder">
+      <span>♡</span>
+      <span>మమ్మీ & డాడీ ❤️</span>
+      <span>Loading family photo...</span>
+    </div>
+
+    <img
+      id="parentsImage"
+      src="./mummydaddy.jpg"
+      alt="My beloved Mummy and Daddy"
+    >
+
+  </div>
+
+  <div class="parents-caption">
+    నా అమ్మా నాన్నకు ప్రేమతో ❤️
+  </div>
+
+</div>
+
 <div class="divider"></div>
 
 <h2>
@@ -328,18 +451,27 @@ h2 {
 </div>
 
 <div class="footer">WITH LOVE AND RESPECT</div>
+
 </div>
 </div>
 </section>
 
+
+<!-- ================================= -->
+<!-- PAGE 2 -->
+<!-- ================================= -->
+
 <section class="page" data-page="2">
+
 <div class="paper">
 <div class="content">
 
 <div class="heart">♡</div>
+
 <div class="eyebrow">PLEASE READ WITH LOVE</div>
 
 <h1>మమ్మీ, డాడీ...</h1>
+
 <div class="divider"></div>
 
 <h2>కొంచెం టెన్షన్ పడకుండా చూడండి...</h2>
@@ -352,30 +484,43 @@ h2 {
 </p>
 
 <div class="heart">🌷</div>
+
 <h2>దయచేసి నన్ను అర్థం చేసుకోండి.</h2>
 
 <div class="buttons">
+
 <button class="btn" data-next="3">
 అసలు విషయం చదవండి ❤️ →
 </button>
+
 <button class="btn secondary" data-next="1">
 ← Previous
 </button>
+
 </div>
 
 <div class="footer">YOUR BLESSINGS MEAN EVERYTHING</div>
+
 </div>
 </div>
 </section>
 
+
+<!-- ================================= -->
+<!-- PAGE 3: LOVE LETTER + MEMORIES -->
+<!-- ================================= -->
+
 <section class="page" data-page="3">
+
 <div class="paper">
 <div class="content">
 
 <div class="heart">♡</div>
+
 <div class="eyebrow">MY HEART · MY FAMILY · MY FUTURE</div>
 
 <h1>నా మనసులో మాట ❤️</h1>
+
 <div class="divider"></div>
 
 <div class="letter" id="letter"></div>
@@ -392,6 +537,7 @@ h2 {
 <div class="gallery" id="gallery"></div>
 
 <div class="divider"></div>
+
 <div class="heart">🙏</div>
 
 <h2>మమ్మీ, డాడీ... ❤️</h2>
@@ -410,32 +556,46 @@ h2 {
 </div>
 
 <div class="buttons">
+
 <button class="btn secondary" data-next="2">
 ← Previous
 </button>
+
 <button class="btn" data-next="1">
 ❤️ Read Again
 </button>
+
 </div>
 
 <div class="footer">
 MADE WITH LOVE · FOR MUMMY & DADDY
 </div>
+
 </div>
 </div>
 </section>
 
+
+<!-- ================================= -->
+<!-- FULL SCREEN PHOTO VIEWER -->
+<!-- ================================= -->
+
 <div class="modal" id="photoModal">
+
 <button class="modal-close" id="modalClose">×</button>
-<img id="modalImage" alt="Love memory">
+
+<img id="modalImage" alt="Family memory">
+
 </div>
 
+
 <script>
-"use strict";
 
-// LOVE LETTER
+// ======================================
+// COMPLETE LOVE LETTER
+// ======================================
 
-const loveLetter = `మమ్మీ డాడీ,
+const loveLetter = `మమ్మీ,
 
 నేను ఒక అమ్మాయిని లవ్ చేస్తున్నాను. 5 ఇయర్స్ నుంచి తనని ప్రేమిస్తున్నాను. ఆ అమ్మాయిని తప్ప ఇంకెవరినీ నా లైఫ్‌లో ఊహించుకోవడానికి నాకు సాధ్యం కావడం లేదు.
 
@@ -484,72 +644,199 @@ const loveLetter = `మమ్మీ డాడీ,
 document.getElementById("letter").textContent = loveLetter;
 
 
-// PHOTO GALLERY
-// Keep 1.jpg through 10.jpg in the same folder as index.html.
+// ======================================
+// MUMMY & DADDY FIRST PAGE PHOTO
+// FILE: mummydaddy.jpg
+// ======================================
+
+const parentsImage =
+  document.getElementById("parentsImage");
+
+const parentsPlaceholder =
+  document.getElementById("parentsPlaceholder");
+
+parentsImage.onload = () => {
+
+  parentsImage.style.display = "block";
+
+  parentsPlaceholder.style.display = "none";
+
+};
+
+parentsImage.onerror = () => {
+
+  parentsImage.style.display = "none";
+
+  parentsPlaceholder.style.display = "flex";
+
+  parentsPlaceholder.innerHTML =
+    "<span>♡</span>" +
+    "<span>మమ్మీ & డాడీ ❤️</span>" +
+    "<span>mummydaddy.jpg NOT FOUND</span>";
+
+};
+
+
+// ======================================
+// EXISTING 10 PHOTOS
+// FILES: 1.jpg TO 10.jpg
+// ======================================
 
 const gallery = document.getElementById("gallery");
 
 const photoPaths = Array.from(
   {length:10},
-  (_,i) => new URL(
-    `${i+1}.jpg`,
-    document.baseURI
-  ).href
+  (_,i) => `./${i+1}.jpg`
 );
 
 photoPaths.forEach((path,index) => {
 
   const box = document.createElement("div");
+
   box.className = "photo";
 
   const placeholder = document.createElement("div");
+
   placeholder.className = "placeholder";
+
   placeholder.innerHTML =
-    `<span>♡</span><span>LOADING MEMORY ${index+1}</span>`;
+    `<span>♡</span><span>MEMORY ${index+1}</span>`;
 
   const img = document.createElement("img");
+
   img.alt = `Love memory ${index+1}`;
-  img.style.display = "none";
 
   img.onload = () => {
+
     img.style.display = "block";
+
     placeholder.style.display = "none";
+
   };
 
   img.onerror = () => {
+
     img.style.display = "none";
+
     placeholder.style.display = "flex";
+
     placeholder.innerHTML =
       `<span>♡</span><span>PHOTO ${index+1} NOT FOUND</span>`;
+
   };
 
   img.addEventListener("click", () => {
-    const modal = document.getElementById("photoModal");
-    document.getElementById("modalImage").src = img.src;
-    modal.classList.add("open");
+
+    openPhoto(img.src);
+
   });
 
   box.appendChild(placeholder);
+
   box.appendChild(img);
+
   gallery.appendChild(box);
 
-  // Eager loading: request every image immediately.
   img.loading = "eager";
+
   img.src = path;
+
 });
 
 
-// PAGE NAVIGATION
+// ======================================
+// FULL SCREEN PHOTO VIEWER
+// ======================================
 
-const pages = document.querySelectorAll(".page");
+const modal =
+  document.getElementById("photoModal");
+
+const modalImage =
+  document.getElementById("modalImage");
+
+function openPhoto(src) {
+
+  modalImage.src = src;
+
+  modal.classList.add("open");
+
+}
+
+
+// MUMMY & DADDY PHOTO CLICK
+
+parentsImage.addEventListener("click", () => {
+
+  if (
+    parentsImage.complete &&
+    parentsImage.naturalWidth > 0
+  ) {
+
+    openPhoto(parentsImage.src);
+
+  }
+
+});
+
+
+// CLOSE BUTTON
+
+document.getElementById("modalClose")
+.addEventListener("click", () => {
+
+  modal.classList.remove("open");
+
+  modalImage.src = "";
+
+});
+
+
+// CLOSE WHEN CLICKING OUTSIDE PHOTO
+
+modal.addEventListener("click", event => {
+
+  if (event.target === modal) {
+
+    modal.classList.remove("open");
+
+    modalImage.src = "";
+
+  }
+
+});
+
+
+// ESCAPE KEY
+
+document.addEventListener("keydown", event => {
+
+  if (event.key === "Escape") {
+
+    modal.classList.remove("open");
+
+    modalImage.src = "";
+
+  }
+
+});
+
+
+// ======================================
+// THREE PAGE NAVIGATION
+// ======================================
+
+const pages =
+  document.querySelectorAll(".page");
 
 function showPage(number) {
 
   pages.forEach(page => {
+
     page.classList.toggle(
       "active",
       page.dataset.page === String(number)
     );
+
   });
 
   document.getElementById("pageNumber").textContent =
@@ -562,41 +849,28 @@ function showPage(number) {
     top:0,
     behavior:"smooth"
   });
+
 }
 
 document.addEventListener("click", event => {
 
-  const button = event.target.closest("[data-next]");
+  const button =
+    event.target.closest("[data-next]");
+
   if (!button) return;
 
-  const number = Number(button.dataset.next);
+  const number =
+    Number(button.dataset.next);
 
   if (number >= 1 && number <= 3) {
+
     showPage(number);
+
   }
-});
 
-
-// PHOTO VIEWER
-
-const modal = document.getElementById("photoModal");
-
-document.getElementById("modalClose").addEventListener("click", () => {
-  modal.classList.remove("open");
-});
-
-modal.addEventListener("click", event => {
-  if (event.target === modal) {
-    modal.classList.remove("open");
-  }
-});
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    modal.classList.remove("open");
-  }
 });
 
 </script>
+
 </body>
 </html>
