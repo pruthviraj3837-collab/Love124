@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#713b4c">
+<title>మమ్మీ డాడీ - నా మనసులో మాట ❤️</title>
+
+<style>
+* { box-sizing:border-box; }
+
+:root {
+  --wine:#79394e;
+  --rose:#b66d7d;
+  --gold:#c7a47b;
+  --paper:#fffdf9;
+  --bg:#f5eee9;
+  --text:#493b39;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Noto Sans Telugu","Nirmala UI","Gautami",sans-serif;
+}
+
+button { font:inherit; }
+
+.topbar {
+  position:sticky;
+  top:0;
+  z-index:10;
+  height:60px;
+  background:#fffaf6;
+  border-bottom:1px solid #eadbd2;
+  padding:0 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand {
+  color:var(--wine);
+  font-family:Georgia,serif;
+  font-size:17px;
+  letter-spacing:1px;
+}
+
+.page-number {
+  font-size:12px;
+  color:#a17d75;
+}
+
+.progress {
+  height:3px;
+  background:#eadbd2;
+}
+
+.progress-fill {
+  width:33.33%;
+  height:100%;
+  background:var(--rose);
+  transition:width .4s;
+}
+
+.page {
+  display:none;
+  min-height:calc(100vh - 63px);
+  padding:30px 15px 50px;
+}
+
+.page.active {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  animation:fadeIn .5s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.paper {
+  width:100%;
+  max-width:780px;
+  background:var(--paper);
+  border:1px solid #e8d7ca;
+  border-radius:5px;
+  padding:40px 30px;
+  box-shadow:0 15px 50px #69433315;
+  position:relative;
+}
+
+.paper:before {
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid #f0e6df;
+  pointer-events:none;
+}
+
+.content {
+  position:relative;
+  z-index:1;
+  text-align:center;
+}
+
+.heart {
+  color:var(--rose);
+  font-size:34px;
+  margin:10px;
+}
+
+.eyebrow {
+  color:#ae837b;
+  font-size:11px;
+  letter-spacing:3px;
+  margin:14px 0;
+}
+
+h1 {
+  color:var(--wine);
+  font-size:29px;
+  line-height:1.8;
+  margin:12px 0;
+}
+
+h2 {
+  color:#965b6a;
+  font-size:21px;
+  line-height:1.9;
+}
+
+.intro {
+  font-size:16px;
+  line-height:2.2;
+  color:#806b63;
+  margin:24px 0;
+}
+
+.divider {
+  height:1px;
+  width:100px;
+  background:var(--gold);
+  margin:26px auto;
+}
+
+.buttons {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:25px;
+}
+
+.btn {
+  border:0;
+  background:var(--wine);
+  color:white;
+  padding:13px 25px;
+  border-radius:30px;
+  font-size:15px;
+  cursor:pointer;
+  box-shadow:0 5px 15px #79394e25;
+  touch-action:manipulation;
+}
+
+.btn:active { transform:scale(.97); }
+
+.btn.secondary {
+  background:#eee3dc;
+  color:#714b4e;
+  box-shadow:none;
+}
+
+.letter {
+  text-align:left;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-size:17px;
+  line-height:2.15;
+  color:#493b39;
+}
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  margin:25px 0;
+}
+
+.photo {
+  aspect-ratio:1;
+  position:relative;
+  overflow:hidden;
+  border-radius:10px;
+  border:1px solid #dfc5b9;
+  background:#f8efeb;
+}
+
+.photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:none;
+  cursor:zoom-in;
+}
+
+.placeholder {
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  color:#a47c79;
+  font-size:14px;
+}
+
+.placeholder span:first-child { font-size:28px; }
+
+.signature {
+  font-family:Georgia,serif;
+  font-size:22px;
+  color:var(--wine);
+  line-height:2;
+  margin-top:25px;
+}
+
+.footer {
+  color:#ad8d83;
+  font-size:12px;
+  letter-spacing:1px;
+  margin-top:30px;
+}
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:30;
+  background:#170e12ed;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.modal.open { display:flex; }
+
+.modal img {
+  max-width:100%;
+  max-height:85vh;
+  object-fit:contain;
+  border-radius:8px;
+}
+
+.modal-close {
+  position:absolute;
+  right:20px;
+  top:20px;
+  width:42px;
+  height:42px;
+  border:0;
+  border-radius:50%;
+  background:white;
+  color:var(--wine);
+  font-size:25px;
+  cursor:pointer;
+}
+
+@media(max-width:500px) {
+  .paper { padding:29px 18px; }
+  h1 { font-size:24px; }
+  h2 { font-size:19px; }
+  .letter { font-size:15px; line-height:2.1; }
+  .btn { padding:12px 19px; }
+  .gallery { gap:9px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">♡ OUR FAMILY STORY</div>
+  <div class="page-number" id="pageNumber">01 / 03</div>
+</header>
+
+<div class="progress">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- PAGE 1 -->
+
+<section class="page active" data-page="1">
+<div class="paper">
+<div class="content">
+
+<div class="heart">♡</div>
+<div class="eyebrow">A LETTER FROM YOUR SON</div>
+
+<h1>హలో మమ్మీ, డాడీ ❤️</h1>
+
+<div class="divider"></div>
+
+<h2>
+నేను ఎప్పటి నుంచో<br>
+ఒక విషయం చెప్పాలి అనుకుంటున్నాను...
+</h2>
+
+<p class="intro">
+మీ ఇద్దరికీ నా మనసులో ఉన్న ఒక ముఖ్యమైన విషయం
+చెప్పాలి అనుకుంటున్నాను.<br><br>
+మీ ప్రేమ, మీ నమ్మకం నాకు ఎప్పటికీ ముఖ్యం.
+</p>
+
+<div class="heart">🌹</div>
+
+<p class="intro">
+దయచేసి నా మాటలను చివరి వరకు వినండి.
+</p>
+
+<div class="buttons">
+<button class="btn" data-next="2">
+నా మాట వినండి ❤️ →
+</button>
+</div>
+
+<div class="footer">WITH LOVE AND RESPECT</div>
+
+</div>
+</div>
+</section>
+
+<!-- PAGE 2 -->
+
+<section class="page" data-page="2">
+<div class="paper">
+<div class="content">
+
+<div class="heart">♡</div>
+<div class="eyebrow">PLEASE READ WITH LOVE</div>
+
+<h1>మమ్మీ, డాడీ...</h1>
+
+<div class="divider"></div>
+
+<h2>కొంచెం టెన్షన్ పడకుండా చూడండి...</h2>
+
+<p class="intro">
+నేను చెప్పబోయేది నా జీవితానికి సంబంధించిన విషయం.<br><br>
+మీకు బాధ కలిగించాలని కాదు.<br>
+మీ దగ్గర ఏదీ దాచకుండా నా మనసులో ఉన్నది
+మీతో పంచుకోవాలని అనుకుంటున్నాను.
+</p>
+
+<div class="heart">🌷</div>
+
+<h2>దయచేసి నన్ను అర్థం చేసుకోండి.</h2>
+
+<div class="buttons">
+<button class="btn" data-next="3">
+అసలు విషయం చదవండి ❤️ →
+</button>
+
+<button class="btn secondary" data-next="1">
+← Previous
+</button>
+</div>
+
+<div class="footer">YOUR BLESSINGS MEAN EVERYTHING</div>
+
+</div>
+</div>
+</section>
+
+<!-- PAGE 3 -->
+
+<section class="page" data-page="3">
+<div class="paper">
+<div class="content">
+
+<div class="heart">♡</div>
+<div class="eyebrow">MY HEART · MY FAMILY · MY FUTURE</div>
+
+<h1>నా మనసులో మాట ❤️</h1>
+
+<div class="divider"></div>
+
+<div class="letter" id="letter"></div>
+
+<div class="divider"></div>
+
+<h1>మా అందమైన జ్ఞాపకాలు ❤️</h1>
+
+<p class="intro">
+ఈ ఐదు సంవత్సరాల మా ప్రయాణంలోని
+కొన్ని మధురమైన జ్ఞాపకాలు...
+</p>
+
+<div class="gallery" id="gallery"></div>
+
+<div class="divider"></div>
+
+<div class="heart">🙏</div>
+
+<h2>మమ్మీ, డాడీ... ❤️</h2>
+
+<p class="intro">
+నాకు మీ ఇద్దరి ప్రేమ కావాలి.<br>
+తనతో పాటు మిమ్మల్ని కూడా సంతోషంగా చూసుకోవాలి.<br><br>
+మా జీవితానికి మీ ఆశీర్వాదాలే
+అన్నింటికంటే విలువైనవి.
+</p>
+
+<h2>దయచేసి మమ్మల్ని ఆశీర్వదించండి.</h2>
+
+<div class="signature">
+ఎప్పటికీ మీ అబ్బాయి ❤️
+</div>
+
+<div class="buttons">
+<button class="btn secondary" data-next="2">
+← Previous
+</button>
+
+<button class="btn" data-next="1">
+❤️ Read Again
+</button>
+</div>
+
+<div class="footer">
+MADE WITH LOVE · FOR MUMMY & DADDY
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PHOTO VIEWER -->
+
+<div class="modal" id="photoModal">
+<button class="modal-close" id="modalClose">×</button>
+<img id="modalImage" alt="Love memory">
+</div>
+
+<script>
+
+// ======================================
+// COMPLETE LOVE LETTER
+// ======================================
+
+const loveLetter = `మమ్మీ,
+
+నేను ఒక అమ్మాయిని లవ్ చేస్తున్నాను. 5 ఇయర్స్ నుంచి తనని ప్రేమిస్తున్నాను. ఆ అమ్మాయిని తప్ప ఇంకెవరినీ నా లైఫ్‌లో ఊహించుకోవడానికి నాకు సాధ్యం కావడం లేదు.
+
+ఉంటే తనతో ఉంటాను, లేకపోతే నా పెళ్లి అనే టాపిక్ లేదు. మీరు కూడా పెళ్లి అనే టాపిక్ తీసుకురావద్దు.
+
+ఆ అమ్మాయి పేరు SADIYA.
+
+మన కాస్ట్ కాదు, మన మతం కూడా కాదు. అలాంటి పట్టింపులు కూడా నాకు లేవు.
+
+నేను చిన్నప్పుడు పెద్దయ్యాక ఏమవుతానో అని భయం ఉండేది. కానీ ఇప్పుడు ఒక జాబ్ చేస్తున్నానంటే దానికి కారణం తను ఇచ్చిన ధైర్యం కూడా.
+
+నాకు ప్రాబ్లం వస్తే నా పక్కనే ఉండేది. నా కోసం ఎన్నో చేసింది. నేను నన్ను నేను చూసుకోలేకపోయినా నాకు అండగా నిలబడింది.
+
+మీ కోసం ఎన్నో వదులుకోవడానికి సిద్ధంగా ఉన్నాను. ఆకాశ్ గాడు చేసిన పని వల్ల బాధపడి అన్నీ మూసుకుని కూర్చుందాం అనుకున్నాను.
+
+మీ హ్యాపీనెస్ నా హ్యాపీనెస్ అనుకున్నాను. కానీ తర్వాత అర్థమైంది, నేను తప్పు చేస్తున్నానని.
+
+నేను ఇష్టపడే అమ్మాయిని వదులుకోవడానికి సిద్ధంగా లేను.
+
+మాట ఇస్తున్నాను. తను మీ కోడలిగా మన ఇంటికి వచ్చిన తర్వాత చిన్న మచ్చ కూడా రానివ్వదు. నాకు తన మీద ఆ నమ్మకం ఉంది.
+
+వాళ్ళ ఇంట్లో వాళ్ళు కూడా మా పెళ్లికి ఒప్పుకుంటారని నమ్మకం ఉంది.
+
+నా లైఫ్‌లో నేను కావాలని అనుకున్నవి ఏవీ నా దగ్గరికి రాలేదు. ఇప్పుడు ఒక్కటే అడుగుతున్నాను. నాకు తను కావాలి.
+
+నాకు ఉన్న ప్రపంచం మమ్మీ, డాడీ, తను, ఈ జాబ్. ఇవి తప్ప ఇంకేమీ నా మైండ్‌లో లేవు.
+
+మిమ్మల్ని చూసుకుంటూ తనతో కూడా ఉండాలని అనుకుంటున్నాను.
+
+పెద్దవాళ్ళ ఆశీర్వాదాలతో నా పెళ్లి చేసుకోవాలని అనుకుంటున్నాను.
+
+దయచేసి నాకు తనని ఇవ్వండి.
+
+నా నిర్ణయంలో ఎలాంటి మార్పు ఉండదు. తనతోనే జీవించాలని నా మనసు కోరుకుంటోంది. అలా కుదరకపోతే ఒంటరిగా ఉండటానికైనా సిద్ధంగా ఉన్నాను.
+
+తను అంటే నాకు చాలా ఇష్టం. ఇది సరదాగా తీసుకున్న నిర్ణయం కాదు. ఐదు సంవత్సరాలుగా ఆలోచించి తీసుకున్న నిర్ణయం.
+
+ఎవరినీ నొప్పించి ఈ పెళ్లి చేసుకోవాలని లేదు. అందరి ఇష్టపూర్వకంగా, అందరి ఆశీర్వాదాలతో చేసుకుందాం అనుకుంటున్నాను.
+
+మీరు నన్ను అర్థం చేసుకుంటారని, నా నిర్ణయాన్ని గౌరవిస్తారని ఆశిస్తున్నాను.
+
+మీ ప్రేమ, మీ ఆశీర్వాదాలు నాకు ఎప్పటికీ ముఖ్యం.
+
+మీ అబ్బాయి ❤️`;
+
+document.getElementById('letter').textContent = loveLetter;
+
+
+// ======================================
+// GITHUB PHOTOS
+// Upload photos into the photos folder.
+// Names must be 1.jpg to 10.jpg.
+// ======================================
+
+const photoPaths = [
+  "./photos/1.jpg",
+  "./photos/2.jpg",
+  "./photos/3.jpg",
+  "./photos/4.jpg",
+  "./photos/5.jpg",
+  "./photos/6.jpg",
+  "./photos/7.jpg",
+  "./photos/8.jpg",
+  "./photos/9.jpg",
+  "./photos/10.jpg"
+];
+
+const gallery = document.getElementById('gallery');
+
+photoPaths.forEach((path,index) => {
+
+  const box = document.createElement('div');
+  box.className = 'photo';
+
+  const placeholder = document.createElement('div');
+  placeholder.className = 'placeholder';
+  placeholder.innerHTML =
+    '<span>♡</span><span>MEMORY ' + (index+1) + '</span>';
+
+  const img = document.createElement('img');
+  img.src = path;
+  img.alt = 'Love memory ' + (index+1);
+  img.loading = 'lazy';
+
+  img.onload = () => {
+    img.style.display = 'block';
+    placeholder.style.display = 'none';
+  };
+
+  img.onerror = () => {
+    img.style.display = 'none';
+    placeholder.style.display = 'flex';
+  };
+
+  img.addEventListener('click', () => {
+    document.getElementById('modalImage').src = img.src;
+    document.getElementById('photoModal').classList.add('open');
+  });
+
+  box.appendChild(placeholder);
+  box.appendChild(img);
+  gallery.appendChild(box);
+});
+
+
+// ======================================
+// WORKING PAGE NAVIGATION
+// ======================================
+
+const pages = document.querySelectorAll('.page');
+
+function showPage(number) {
+
+  pages.forEach(page => {
+    page.classList.toggle(
+      'active',
+      page.dataset.page === String(number)
+    );
+  });
+
+  document.getElementById('pageNumber').textContent =
+    '0' + number + ' / 03';
+
+  document.getElementById('progressFill').style.width =
+    (number * 100 / 3) + '%';
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+}
+
+document.addEventListener('click', event => {
+
+  const button = event.target.closest('[data-next]');
+
+  if (!button) return;
+
+  const number = Number(button.dataset.next);
+
+  if (number >= 1 && number <= 3) {
+    showPage(number);
+  }
+});
+
+
+// ======================================
+// PHOTO ENLARGEMENT
+// ======================================
+
+const modal = document.getElementById('photoModal');
+
+document.getElementById('modalClose').addEventListener('click', () => {
+  modal.classList.remove('open');
+});
+
+modal.addEventListener('click', event => {
+  if (event.target === modal) {
+    modal.classList.remove('open');
+  }
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    modal.classList.remove('open');
+  }
+});
+
+</script>
+</body>
+</html>
